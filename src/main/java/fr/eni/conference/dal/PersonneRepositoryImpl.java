@@ -23,4 +23,13 @@ public class PersonneRepositoryImpl implements PersonneRepository{
         indexNoPersonne++;
         return personne;
     }
+
+    @Override
+    public List<Personne> getInscrits() {
+        return personnes;
+    }
+
+    public int getNombreInscrits(){
+        return personnes.size();
+    }
 }

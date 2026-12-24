@@ -7,7 +7,31 @@
 <body>
 <h1>Conférence</h1>
 
+<h2>Liste des inscrits</h2>
+
+<div th:if="${nbInscrits==null || nbInscrits==0}">
+    Pas d'inscrits !
+</div>
+<div th:if="${nbInscrits!=null && nbInscrits>0}">
+    <table>
+        <tr>
+            <th>PRENOM</th>
+            <th>NOM</th>
+            <th>ACTIONS</th>
+        </tr>
+        <tr th:each="personne : ${inscrits}">
+            <td th:text="${personne.prenom}">Thimothy</td>
+            <td th:text="${personne.nom}">Chalamet</td>
+            <td ></td>
+        </tr>
+    </table>
+</div>
+
+
 <h2>Nouvelle inscription</h2>
+<div th:if="${erreur!=null}"  th:text="${erreur.message}" style="color: red">
+    Message d'erreur potentiel
+</div>
 <form action="/ajouterInscription" method="post">
     <div>
         <label for="prenom">Prenom : </label>
